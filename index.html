@@ -124,8 +124,6 @@ body{background:linear-gradient(180deg,#1b0f3d,#3a1650 40%,#5c2050)}
 #toc .search{margin-bottom:10px;position:relative;flex:none}#toc{height:auto;max-height:calc(100vh - 36px);overflow-y:auto;justify-content:flex-start;align-content:start}
 #toc input{width:100%;background:rgba(18,12,40,.88);border:1px solid rgba(255,255,255,.14);border-radius:8px;color:#fff;padding:9px 12px;font-size:12.5px}
 #qcount{position:absolute;right:52px;top:9px;font-size:11px;color:var(--gold)}
-#qprev,#qnext{position:absolute;top:5px;background:none;border:0;color:#cfc6ee;cursor:pointer}
-#qprev{right:26px}#qnext{right:6px}
 #toc a{display:block;padding:7px 12px;border-radius:7px;background:rgba(20,14,44,.72);color:#ddd6f5;font-size:13px;text-decoration:none;border-left:3px solid transparent}
 #toc a:hover,#toc a.active{background:rgba(46,26,80,.92);color:#fff;border-left-color:var(--orange)}
 .toc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -169,6 +167,35 @@ details>summary:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
 details[open]{border-color:rgba(255,154,92,.65)!important;box-shadow:0 0 12px rgba(255,154,92,.35)}
 details[open]>summary{color:#ffd98a}
 main [id]{scroll-margin-top:24px}
+
+/* spacious layout polish */
+.hero{padding:84px 24px 118px}
+.badge{margin-bottom:22px;padding:5px 18px}
+.hero-title{line-height:1.18}
+.hero-sub{margin:22px auto 30px;line-height:1.95;font-size:14.5px;max-width:760px}
+.pills{gap:14px}
+.pills span{padding:9px 18px}
+.wrap{padding:38px 26px 100px;gap:38px}
+#toc .search{margin-bottom:14px}
+#qcount{right:14px;top:10px}
+#toc input{padding:11px 14px}
+.intro-card{padding:30px 36px;line-height:1.95;font-size:15px}
+.intro-card p{margin:0 0 16px}
+.intro-card p:last-child{margin-bottom:0}
+.sec-t{margin:44px 0 22px}
+.cards{gap:20px}
+.card{padding:24px 26px;line-height:1.8}
+.card small{margin-bottom:12px}
+.card b{margin-bottom:10px}
+.card span{line-height:1.8}
+h1.chap{margin-top:68px}
+main p,main li{line-height:1.9}
+.fold{margin:14px 0}
+.fold summary{padding:17px 20px 17px 42px}
+.foldbody{padding:6px 24px 22px}
+.chartbox{padding:26px 28px;margin-top:24px}
+blockquote{padding:18px 24px;margin:22px 0}
+@media(max-width:860px){.hero{padding:60px 18px 96px}.wrap{padding:26px 16px 90px;gap:24px}.intro-card{padding:24px 22px}.card{padding:20px 22px}}
 </style></head><body>
 <div class="bg-scene" aria-hidden="true"><div class="bg-grad"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="stars"></div><div class="glow g1"></div><div class="glow g2"></div><div class="skyline s-back fixed"></div><div class="skyline s-front fixed"></div></div>
 <div id="progress"></div>
@@ -178,7 +205,7 @@ main [id]{scroll-margin-top:24px}
 <h1 class="hero-title"><span class="gold-text">Preferred</span> 服务器规则</h1>
 <p class="hero-sub">偏硬核的轻 RP：冲突要有前因，输赢要有代价，剧情优先于枪法。城市不预设主线，每个人的<br>故事由日常工作、人际关系和冲突共同写成。</p>
 <div class="pills"><span><b>43</b> 条 RP 规则</span><span><b>32</b> 职业细则</span><span><b>06:00</b> 每日重启</span><span>经济锚点 <b>$7,000</b>/小时</span></div>
-</div><div class="skyline s-front hero-sky"></div></section><div class="wrap"><nav id="toc"><div class="search"><input id="q" type="search" placeholder="搜索规则关键词，如：黑警、抢劫" aria-label="搜索规则"><span id="qcount"></span><button id="qprev" aria-label="上一个">↑</button><button id="qnext" aria-label="下一个">↓</button></div><a href="#s3">第一章 背景设定</a><a href="#s4">第二章 名词解释</a><a href="#s5">第三章 处罚标准</a><a href="#s6">第四章 OOC 规则</a><a href="#s14">第五章 43 条 RP 规则</a><a href="#s58">第六章 经济系统</a><a href="#chart-pay">时薪分档图</a><a href="#chart-rob">抢劫收益表</a><a href="#s70">第七章 32 职业细则</a><a href="#s107">第八章 运营规则</a><a href="#s114">玩家高频流程</a><a href="#s115">管理执行模板</a><a href="#s116">第九章 32 职业玩法与规则详解</a><div class="toc-btns"><button id="expandAll">展开全部</button><button id="collapseAll">收起全部</button></div></nav>
+</div><div class="skyline s-front hero-sky"></div></section><div class="wrap"><nav id="toc"><div class="search"><input id="q" type="search" placeholder="搜索规则关键词，如：黑警、抢劫" aria-label="搜索规则"><span id="qcount"></span></div><a href="#s3">第一章 背景设定</a><a href="#s4">第二章 名词解释</a><a href="#s5">第三章 处罚标准</a><a href="#s6">第四章 OOC 规则</a><a href="#s14">第五章 43 条 RP 规则</a><a href="#s58">第六章 经济系统</a><a href="#chart-pay">时薪分档图</a><a href="#chart-rob">抢劫收益表</a><a href="#s70">第七章 32 职业细则</a><a href="#s107">第八章 运营规则</a><a href="#s114">玩家高频流程</a><a href="#s115">管理执行模板</a><a href="#s116">第九章 32 职业玩法与规则详解</a><div class="toc-btns"><button id="expandAll">展开全部</button><button id="collapseAll">收起全部</button></div></nav>
 <main id="content"><div class="intro-card">
 <p>定位：偏硬核的轻 RP。冲突要有前因，输赢要有代价，剧情优先于枪法。</p>
 <p>市政与海关为同一部门两个叫法（对外海关 CBP、对内市政），本服无消防职业。</p>
@@ -267,7 +294,6 @@ q.addEventListener('input',()=>{const v=q.value.trim();clearSearch();if(!v)retur
  ns.forEach(n=>{const s=document.createElement('span');s.innerHTML=n.nodeValue.split(v).map(esc).join('<mark>'+esc(v)+'</mark>');n.replaceWith(s)});
  marks=[...main.querySelectorAll('mark')];marks.forEach(m=>{const f=m.closest('details');if(f)f.open=true});
  qc.textContent=marks.length?marks.length+' 处':'无结果';mi=-1;if(marks.length)go(1)});
-document.getElementById('qnext').onclick=()=>go(1);document.getElementById('qprev').onclick=()=>go(-1);
 // particle cursor (desktop fine pointer only)
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(fine){const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,pts=[];
