@@ -156,6 +156,18 @@ main{padding:0!important;margin:0}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:65}
 @media(max-width:860px){.wrap{grid-template-columns:1fr;padding:18px 14px 90px}#toc{position:static;max-height:none;overflow:visible}.cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#snow{display:none!important}}
+
+/* scrollspy + fold glow */
+#toc a{transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+#toc a.act,#toc a.active{background:linear-gradient(90deg,rgba(255,154,92,.38),rgba(255,122,168,.30));color:#fff;border-left:3px solid #ffd98a;box-shadow:0 0 14px rgba(255,154,92,.55),inset 0 0 0 1px rgba(255,217,138,.55);font-weight:700}
+details.fold,details{transition:border-color .25s,box-shadow .25s,background .25s}
+details.fold>summary,details>summary{cursor:pointer;transition:color .25s,text-shadow .25s}
+details.fold:hover,details:hover{border-color:rgba(255,217,138,.9)!important;box-shadow:0 0 18px rgba(255,154,92,.55),0 0 34px rgba(255,122,168,.30);background:rgba(64,36,96,.92)}
+details.fold:hover>summary,details:hover>summary{color:#ffe9a8;text-shadow:0 0 10px rgba(255,184,92,.8)}
+details.fold:focus-within,details:focus-within{border-color:rgba(255,217,138,.9)!important;box-shadow:0 0 18px rgba(255,154,92,.55)}
+details>summary:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+details[open]{border-color:rgba(255,154,92,.65)!important;box-shadow:0 0 12px rgba(255,154,92,.35)}
+details[open]>summary{color:#ffd98a}
 </style></head><body>
 <div class="bg-scene" aria-hidden="true"><div class="bg-grad"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="stars"></div><div class="glow g1"></div><div class="glow g2"></div><div class="skyline s-back fixed"></div><div class="skyline s-front fixed"></div></div>
 <div id="progress"></div>
@@ -211,9 +223,11 @@ document.querySelectorAll('main>h1,main>h2,main>h3,main>p,main>ul,main>ol,main>b
 setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('on')),2800);
 // toc highlight
 const links={};document.querySelectorAll('#toc a').forEach(a=>links[a.getAttribute('href').slice(1)]=a);
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#toc a.act').forEach(a=>a.classList.remove('act'));
- const a=links[e.target.id];if(a){a.classList.add('act');a.scrollIntoView({block:'nearest'})}}}),{rootMargin:'-15% 0px -75% 0px'});
-document.querySelectorAll('main [id^="s"]').forEach(el=>io2.observe(el));
+const tocEl=document.getElementById('toc');
+function setAct(id){const a=links[id];if(!a||a.classList.contains('act'))return;document.querySelectorAll('#toc a.act').forEach(x=>x.classList.remove('act'));a.classList.add('act');
+ const top=a.offsetTop-tocEl.clientHeight/2+a.clientHeight/2;tocEl.scrollTo({top:Math.max(0,top),behavior:'smooth'})}
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setAct(e.target.id)}),{rootMargin:'-15% 0px -70% 0px'});
+Object.keys(links).forEach(id=>{const el=document.getElementById(id);if(el)io2.observe(el)});
 // nav click opens fold
 document.querySelectorAll('#toc a').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS')t.open=true}));
 if(location.hash){const t=document.querySelector(location.hash);if(t&&t.tagName==='DETAILS')t.open=true}
