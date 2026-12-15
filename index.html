@@ -216,6 +216,30 @@ blockquote{padding:18px 24px;margin:22px 0}
 .card b{margin-bottom:14px;font-size:19px;line-height:1.45}
 .card span{font-size:14.5px;line-height:1.9}
 @media(max-width:860px){.wrap{padding:34px 16px 96px;gap:30px}.intro-card{padding:32px 26px 28px;font-size:15px}.intro-item{grid-template-columns:1fr;gap:10px;padding:20px 0}.intro-card .intro-item p{font-size:15px;line-height:1.95}.highlights{margin:56px 0 68px}.highlights .sec-t{margin-bottom:26px}.cards{gap:22px}.card{padding:28px 26px;min-height:0}}
+
+/* looping dynamic background (seamless, gentle) */
+.bg-grad{inset:-25% 0;background-size:100% 230%;animation:bgflow 38s ease-in-out infinite alternate;will-change:background-position}
+@keyframes bgflow{0%{background-position:0 0%}50%{background-position:0 55%}100%{background-position:0 100%}}
+.hero{background-size:100% 190%;animation:heroflo 30s ease-in-out infinite alternate}
+@keyframes heroflo{from{background-position:0 0%}to{background-position:0 100%}}
+.cloud{left:0;right:auto;will-change:transform}
+.c1{top:14%;animation:cloudloop 78s linear infinite}
+.c2{top:46%;animation:cloudloopr 96s linear infinite;animation-delay:-48s}
+@keyframes cloudloop{from{transform:translateX(-72vmax)}to{transform:translateX(112vw)}}
+@keyframes cloudloopr{from{transform:translateX(112vw)}to{transform:translateX(-72vmax)}}
+.stars{animation:twinkle 4.2s ease-in-out infinite alternate}
+.stars::before,.stars::after{content:"";position:absolute;inset:0;background-repeat:no-repeat}
+.stars::before{background-image:radial-gradient(1.6px 1.6px at 8% 42%,#fff,transparent),radial-gradient(1.2px 1.2px at 24% 64%,#ffe9b0,transparent),radial-gradient(1.6px 1.6px at 41% 16%,#fff,transparent),radial-gradient(1.2px 1.2px at 58% 52%,#ffd0e0,transparent),radial-gradient(1.6px 1.6px at 71% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 83% 68%,#ffe9b0,transparent),radial-gradient(1.6px 1.6px at 95% 12%,#fff,transparent);animation:twinkle 3.1s ease-in-out -1.4s infinite alternate}
+.stars::after{background-image:radial-gradient(1.2px 1.2px at 16% 82%,#fff,transparent),radial-gradient(1.6px 1.6px at 36% 38%,#ffd0e0,transparent),radial-gradient(1.2px 1.2px at 49% 76%,#fff,transparent),radial-gradient(1.6px 1.6px at 64% 8%,#ffe9b0,transparent),radial-gradient(1.2px 1.2px at 78% 88%,#fff,transparent),radial-gradient(1.6px 1.6px at 90% 48%,#fff,transparent);animation:twinkle 5.3s ease-in-out -2.6s infinite alternate}
+.glow{will-change:transform,opacity}
+.g1{animation:glowloop1 34s ease-in-out infinite alternate}
+.g2{animation:glowloop2 42s ease-in-out infinite alternate}
+@keyframes glowloop1{0%{transform:translate(0,0) scale(1);opacity:.75}50%{transform:translate(14vw,10vh) scale(1.14);opacity:1}100%{transform:translate(26vw,22vh) scale(1.05);opacity:.8}}
+@keyframes glowloop2{0%{transform:translate(0,0) scale(1.08);opacity:.85}50%{transform:translate(-16vw,-12vh) scale(.96);opacity:.65}100%{transform:translate(-28vw,-24vh) scale(1.12);opacity:.95}}
+.skyline.s-front{animation:lights 3.4s ease-in-out infinite alternate}
+.skyline.s-back{animation:backlights 5.6s ease-in-out infinite alternate}
+@keyframes backlights{from{opacity:.38}to{opacity:.58}}
+@media(prefers-reduced-motion:reduce){.bg-grad,.hero,.cloud,.stars,.stars::before,.stars::after,.glow,.skyline{animation:none!important}#snow{display:none!important}}
 </style></head><body>
 <div class="bg-scene" aria-hidden="true"><div class="bg-grad"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="stars"></div><div class="glow g1"></div><div class="glow g2"></div><div class="skyline s-back fixed"></div><div class="skyline s-front fixed"></div></div>
 <div id="progress"></div>
@@ -332,18 +356,27 @@ if(fine){const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,p
    cx.fillStyle=`rgba(255,${190+Math.floor(p.l*40)},130,${p.l*.85})`;cx.fill()});
   requestAnimationFrame(loop)})()}
 
-// winter snow: small, sparse, slow
+// winter snow: real six-branch snowflakes, slow fall + rotation + sway
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,fl=[];
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight;
- const n=innerWidth<700?36:80;
- fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*1.9,
-  v:.25+Math.random()*.55,ph:Math.random()*6.28,sw:.3+Math.random()*.7,o:.35+Math.random()*.5}))}
+ const n=innerWidth<700?28:56;
+ fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:3+Math.random()*4,
+  v:.28+Math.random()*.5,ph:Math.random()*6.28,sw:.35+Math.random()*.75,
+  rot:Math.random()*6.28,vr:(Math.random()-.5)*.006,o:.45+Math.random()*.4}))}
+function flake(f){x.save();x.translate(f.x,f.y);x.rotate(f.rot);
+ x.strokeStyle='rgba(255,255,255,'+f.o+')';x.lineWidth=Math.max(.8,f.r*.16);x.lineCap='round';
+ x.beginPath();
+ for(let i=0;i<6;i++){const a=i*Math.PI/3,ca=Math.cos(a),sa=Math.sin(a);
+  x.moveTo(0,0);x.lineTo(ca*f.r,sa*f.r);
+  [.52,.78].forEach(t=>{const bx=ca*f.r*t,by=sa*f.r*t,bl=f.r*(t<.6?.34:.24);
+   [a-.72,a+.72].forEach(ba=>{x.moveTo(bx,by);x.lineTo(bx+Math.cos(ba)*bl,by+Math.sin(ba)*bl)})})}
+ x.stroke();x.restore()}
 rs();addEventListener('resize',rs);
 (function loop(t){x.clearRect(0,0,W,H);
- fl.forEach(f=>{f.y+=f.v;f.x+=Math.sin(t/1600+f.ph)*f.sw*.35;
-  if(f.y>H+4){f.y=-4;f.x=Math.random()*W} if(f.x>W+4)f.x=-4; if(f.x<-4)f.x=W+4;
-  x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fillStyle='rgba(255,255,255,'+f.o+')';x.fill()});
+ fl.forEach(f=>{f.y+=f.v;f.x+=Math.sin(t/1700+f.ph)*f.sw*.38;f.rot+=f.vr;
+  if(f.y>H+16){f.y=-16;f.x=Math.random()*W} if(f.x>W+16)f.x=-16; if(f.x<-16)f.x=W+16;
+  flake(f)});
  requestAnimationFrame(loop)})(0)})();
 // music: quiet slow piano + faint pad
 let AC=null,master=null,playing=false,timer=null,userPaused=false;
